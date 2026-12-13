@@ -12,7 +12,6 @@ def git(*args):
     )
 
 def save_to_github(plate, csv_text):
-    """Save one vehicle's CSV in the folder, then commit and push it."""
     folder = HERE / FOLDER
     folder.mkdir(exist_ok=True)
     path = f"{FOLDER}/{plate}_records.csv"
