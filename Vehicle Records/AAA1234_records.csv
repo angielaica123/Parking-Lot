@@ -1,0 +1,12 @@
+Plate number,AAA1234
+Vehicle type,SUV
+Total arrivals,3
+Total departures,3
+
+Date and time,Vehicle type,Activity
+2026-12-14 01:15:59,SUV,Arrived
+2026-12-14 01:18:39,SUV,Departed temporarily
+2026-12-14 01:18:39,SUV,Returned
+2026-12-14 01:19:26,SUV,Departed temporarily
+2026-12-14 01:19:26,SUV,Returned
+2026-12-14 01:19:48,SUV,Departed
