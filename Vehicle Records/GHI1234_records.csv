@@ -1,0 +1,9 @@
+Plate number,GHI1234
+Vehicle type,Pickup
+Total arrivals,2
+Total departures,1
+
+Date and time,Vehicle type,Activity
+2026-12-14 01:15:39,Pickup,Arrived
+2026-12-14 01:18:39,Pickup,Departed temporarily
+2026-12-14 01:18:39,Pickup,Returned
