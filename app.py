@@ -67,7 +67,8 @@ def export(text):
     writer.writerow(["Date and time", "Vehicle type", "Activity"])
     for r in rows:
         writer.writerow([r["date_time"], r["vehicle_type"], r["activity"]])
-
+    
+    save_to_github(plate, output.getvalue())
     return Response(
         output.getvalue(),
         mimetype="text/csv",
