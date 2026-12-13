@@ -10,13 +10,11 @@ import parking_garage as pg
 app = Flask(__name__)
 pg.load()   
 
-
 def last_time(plate, word):
     for row in reversed(pg.history):
         if row["plate"] == plate and row["activity"].startswith(word):
             return row["date_time"]
     return ""
-
 
 def state(message=""):
     return jsonify(
@@ -38,21 +36,17 @@ def state(message=""):
         log=pg.history[-100:],
     )
 
-
 @app.get("/")
 def home():
     return send_file(Path(__file__).with_name("index.html"))
-
 
 @app.get("/style.css")
 def stylesheet():
     return send_file(Path(__file__).with_name("style.css"), mimetype="text/css")
 
-
 @app.get("/state")
 def get_state():
     return state()
-
 
 @app.get("/export/<text>")
 def export(text):
@@ -78,7 +72,6 @@ def export(text):
         mimetype="text/csv",
         headers={"Content-Disposition": f"attachment; filename={plate}_records.csv"},
     )
-
 
 @app.post("/<action>")
 def move(action):
@@ -110,7 +103,6 @@ def move(action):
         except OSError:
             message += " WARNING: not saved. Close garage_data.csv; the next action will save it."
     return state(message)
-
 
 if __name__ == "__main__":
     app.run(threaded=False)
