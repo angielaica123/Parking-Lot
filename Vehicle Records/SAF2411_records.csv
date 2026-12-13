@@ -1,0 +1,13 @@
+Plate number,SAF2411
+Vehicle type,Pickup
+Total arrivals,4
+Total departures,3
+
+Date and time,Vehicle type,Activity
+2026-12-13 20:19:16,Pickup,Arrived
+2026-12-13 20:20:15,Pickup,Departed temporarily
+2026-12-13 20:20:15,Pickup,Returned
+2026-12-13 20:20:22,Pickup,Departed temporarily
+2026-12-13 20:20:22,Pickup,Returned
+2026-12-13 20:21:08,Pickup,Departed temporarily
+2026-12-13 20:21:08,Pickup,Returned
