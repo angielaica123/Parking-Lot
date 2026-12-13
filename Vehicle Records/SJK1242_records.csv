@@ -1,0 +1,13 @@
+Plate number,SJK1242
+Vehicle type,Motorcycle
+Total arrivals,4
+Total departures,3
+
+Date and time,Vehicle type,Activity
+2026-12-13 20:19:10,Motorcycle,Arrived
+2026-12-13 20:20:15,Motorcycle,Departed temporarily
+2026-12-13 20:20:15,Motorcycle,Returned
+2026-12-13 20:20:22,Motorcycle,Departed temporarily
+2026-12-13 20:20:22,Motorcycle,Returned
+2026-12-13 20:21:08,Motorcycle,Departed temporarily
+2026-12-13 20:21:08,Motorcycle,Returned

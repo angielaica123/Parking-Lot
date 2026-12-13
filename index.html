@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+      <title>PUP Parking Garage</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+<body>
+<main>
+<header>
+  <h1>PUP Parking Garage</h1>
+</header>
+<section>
+  <h2>Move a car</h2>
+    <label for="plate">Plate number</label>
+      <input id="plate" autocomplete="off" maxlength="8" placeholder="ABC1234">
+    <label for="type">Vehicle type (for arrivals)</label>
+      <select id="type"></select>
+        <button id="a">Arrive</button><button id="d" class="alt">Depart</button>
+      <p id="msg" role="status"></p>
+  <h2>Event log</h2>
+  <ol id="log"></ol>
+</section>
+<section>
+  <h2>Garage (<span id="count">0</span>/10)</h2>
+    <p>Entrance and exit ↕</p>
+      <ul id="slots"></ul>
+</section>
+<section class="wide">
+   <h2>Waiting line</h2>
+      <p id="none">No cars waiting.</p>
+      <ol id="queue"></ol>
+</section>
+<section class="wide">
+  <h2>Car records</h2>
+    <div class="scroll"><table><thead><tr><th>Plate</th><th>Type</th><th>Arrivals</th><th>Departures</th><th>Last arrival</th><th>Last departure</th><th>Status</th><th>Records</th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+</main>
+    <script>
+      const MAX=10, $=id=>document.getElementById(id);
+      function el(tag,text,cls){const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e}
+      function render(s){
+        $('msg').textContent=s.message;
+        if(!$('type').options.length)$('type').replaceChildren(...s.types.map(t=>el('option',t)));
+        $('count').textContent=s.garage.length;
+        $('slots').replaceChildren(...Array.from({length:MAX},(_,i)=>{const c=s.garage[i];return c?el('li',c.plate+' · '+c.type,'car'):el('li','Slot '+(i+1))}));
+        $('rows').replaceChildren(...s.records.map(r=>{
+          const tr=document.createElement('tr');
+          tr.append(...[r.plate,r.type,r.arrivals,r.departures,r.last_arrival,r.last_departure||'—',r.inside?'Inside':'Out'].map(v=>el('td',v)));
+          const link=el('a','Export CSV');link.href='/export/'+r.plate;
+          const td=el('td','');td.append(link);tr.append(td);
+          return tr;
+        }));
+        $('queue').replaceChildren(...s.waiting.map(c=>el('li',c.plate+' · '+c.type)));
+        $('none').hidden=s.waiting.length>0;
+        $('log').replaceChildren(...s.log.map(e=>el('li',`${e.date_time} · ${e.plate} (${e.vehicle_type}) · ${e.activity}`)));
+        $('log').scrollTop=$('log').scrollHeight;
+      }
+      async function call(url,options){
+        try{const res=await fetch(url,options);if(!res.ok)throw 0;render(await res.json())}
+        catch{$('msg').textContent='Cannot reach the Python server. Run app.py, then open http://127.0.0.1:5000'}
+      }
+      async function act(action){
+        const plate=$('plate').value.trim();
+        $('plate').focus();
+        await call('/'+action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({plate,type:$('type').value})});
+        $('plate').value='';
+      }
+      $('a').onclick=()=>act('arrive');
+      $('d').onclick=()=>act('depart');
+      $('plate').onkeydown=e=>{if(e.key==='Enter')act('arrive')};
+      call('/state');
+    </script>
+  </body>
+</html>
