@@ -6,6 +6,7 @@ from pathlib import Path
 from flask import Flask, jsonify, request, send_file, Response
 
 import parking_garage as pg
+from github_sync import save_to_github
 
 app = Flask(__name__)
 pg.load()   
