@@ -1,0 +1,13 @@
+Plate number,HHH7777
+Vehicle type,Pickup
+Total arrivals,4
+Total departures,3
+
+Date and time,Vehicle type,Activity
+2026-12-14 01:16:12,Pickup,Arrived
+2026-12-14 01:18:39,Pickup,Departed temporarily
+2026-12-14 01:18:39,Pickup,Returned
+2026-12-14 01:19:26,Pickup,Departed temporarily
+2026-12-14 01:19:26,Pickup,Returned
+2026-12-14 01:19:48,Pickup,Departed temporarily
+2026-12-14 01:19:48,Pickup,Returned
