@@ -3,13 +3,13 @@ import subprocess
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-FOLDER = "vehicle_records"   # change this to your folder's name
+FOLDER = "Vehicle Records"
 
 
 def git(*args):
     return subprocess.run(
         ["git", *args], cwd=HERE, capture_output=True, text=True, timeout=30,
-        env={**os.environ, "GIT_TERMINAL_PROMPT": "0"},  # never stop to ask for a password
+        env={**os.environ, "GIT_TERMINAL_PROMPT": "0"}, 
     )
 
 
