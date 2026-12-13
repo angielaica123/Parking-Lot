@@ -1,0 +1,14 @@
+Plate number,ASF2159
+Vehicle type,Sedan
+Total arrivals,4
+Total departures,3
+
+Date and time,Vehicle type,Activity
+2026-12-13 20:20:02,Sedan,Joined waiting line
+2026-12-13 20:20:22,Sedan,Arrived from waiting line
+2026-12-13 20:21:03,Sedan,Departed temporarily
+2026-12-13 20:21:03,Sedan,Returned
+2026-12-13 20:21:08,Sedan,Departed temporarily
+2026-12-13 20:21:08,Sedan,Returned
+2026-12-13 20:21:15,Sedan,Departed temporarily
+2026-12-13 20:21:15,Sedan,Returned

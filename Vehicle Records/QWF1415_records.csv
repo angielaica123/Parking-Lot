@@ -1,0 +1,15 @@
+Plate number,QWF1415
+Vehicle type,SUV
+Total arrivals,5
+Total departures,4
+
+Date and time,Vehicle type,Activity
+2026-12-13 20:19:31,SUV,Arrived
+2026-12-13 20:20:15,SUV,Departed temporarily
+2026-12-13 20:20:15,SUV,Returned
+2026-12-13 20:20:22,SUV,Departed temporarily
+2026-12-13 20:20:22,SUV,Returned
+2026-12-13 20:21:08,SUV,Departed temporarily
+2026-12-13 20:21:08,SUV,Returned
+2026-12-13 20:21:15,SUV,Departed temporarily
+2026-12-13 20:21:15,SUV,Returned

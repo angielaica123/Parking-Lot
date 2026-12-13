@@ -93,11 +93,3 @@ date_time,plate,vehicle_type,activity
 2026-12-13 20:21:15,DMG1251,Motorcycle,Returned
 2026-12-13 20:21:15,ABC1234,Motorcycle,Returned
 2026-12-13 20:21:27,ABC1234,Motorcycle,Departed
-2026-12-13 21:36:47,FHA1842,Sedan,Arrived
-2026-12-13 21:40:48,FHA1842,Sedan,Departed
-2026-12-13 21:42:35,FAH1852,Sedan,Arrived
-2026-12-13 21:42:42,JSA1285,Sedan,Arrived
-2026-12-13 21:42:48,JSA1285,Sedan,Departed temporarily
-2026-12-13 21:42:48,FAH1852,Sedan,Departed
-2026-12-13 21:42:48,JSA1285,Sedan,Returned
-2026-12-13 21:46:23,AAA1234,Van,Arrived

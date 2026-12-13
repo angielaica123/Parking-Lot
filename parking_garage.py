@@ -15,10 +15,12 @@ records = {}
 types = {}      
 history = []    
 
+
 def clean_plate(text):
     """Return the plate as ABC1234, or None if the format is wrong."""
     match = re.fullmatch(r"([A-Z]{3})[- ]?([0-9]{4})", text.strip().upper())
     return match.group(1) + match.group(2) if match else None
+
 
 def record(plate, activity):
     history.append({
@@ -28,14 +30,17 @@ def record(plate, activity):
         "activity": activity,
     })
 
+
 def add_to_stack(plate):
     garage.append(plate)
     records.setdefault(plate, {"arrivals": 0, "departures": 0})
     records[plate]["arrivals"] += 1
 
+
 def push(plate, activity="Arrived"):
     add_to_stack(plate)
     record(plate, activity)
+
 
 def pop(activity="Departed"):
     plate = garage.pop()
@@ -43,11 +48,13 @@ def pop(activity="Departed"):
     record(plate, activity)
     return plate
 
+
 def save():
     with open(DATA_FILE, "w", newline="") as f:
         writer = csv.DictWriter(f, FIELDS)
         writer.writeheader()
         writer.writerows(history)
+
 
 def load():
     if not DATA_FILE.exists():
@@ -69,9 +76,11 @@ def load():
                     waiting.remove(plate)
                 add_to_stack(plate)
 
+
 def show_counts(plate):
     r = records[plate]
     print(f"  {plate} ({types[plate]}) - arrivals: {r['arrivals']}, departures: {r['departures']}")
+
 
 def show_garage():
     print(f"\nGARAGE ({len(garage)}/{MAX}), top first:")
@@ -81,6 +90,7 @@ def show_garage():
         show_counts(plate)
     if waiting:
         print("Waiting line, next first: " + ", ".join(waiting))
+
 
 def arrive(plate, vehicle_type):
     if plate in garage:
@@ -97,6 +107,7 @@ def arrive(plate, vehicle_type):
         push(plate)
         print(f"{plate} has arrived.")
         show_counts(plate)
+
 
 def depart(plate):
     if plate in waiting:
@@ -129,6 +140,7 @@ def depart(plate):
         print(f"{car} arrives from the waiting line.")
 
     show_counts(plate)
+
 
 def main():
     load()

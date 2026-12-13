@@ -1,0 +1,12 @@
+Plate number,DMG1251
+Vehicle type,Motorcycle
+Total arrivals,3
+Total departures,2
+
+Date and time,Vehicle type,Activity
+2026-12-13 20:20:08,Motorcycle,Joined waiting line
+2026-12-13 20:21:03,Motorcycle,Arrived from waiting line
+2026-12-13 20:21:08,Motorcycle,Departed temporarily
+2026-12-13 20:21:08,Motorcycle,Returned
+2026-12-13 20:21:15,Motorcycle,Departed temporarily
+2026-12-13 20:21:15,Motorcycle,Returned
